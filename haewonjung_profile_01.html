@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>정해원 · Haewon Jung — PM / System Architect</title>
+<meta name="description" content="정해원(Haewon Jung) — 23년 경력의 PM·System Architect. MSA·플랫폼 아키텍처·ERP/PLM 연계 전문." />
+<style>
+  :root{
+    --bg:#0a0e14;--bg-soft:#0f141d;--panel:#121925;--panel-2:#161f2e;
+    --line:#1f2a3a;--text:#e6edf6;--muted:#8b9bb4;--muted-2:#6b7a93;
+    --accent:#38e1c4;--accent-2:#5b8bff;--accent-glow:rgba(56,225,196,.18);
+    --radius:16px;--maxw:1060px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:
+      radial-gradient(1200px 600px at 80% -10%, rgba(91,139,255,.10), transparent 60%),
+      radial-gradient(900px 500px at -10% 10%, rgba(56,225,196,.08), transparent 55%),
+      var(--bg);
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Noto Sans KR",Roboto,"Malgun Gothic",sans-serif;
+    line-height:1.7;-webkit-font-smoothing:antialiased;letter-spacing:-.01em;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  .mono{font-family:"SF Mono",ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace}
+
+  nav{position:sticky;top:0;z-index:50;backdrop-filter:saturate(160%) blur(12px);background:rgba(10,14,20,.72);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.02em}
+  .brand .dot{width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 14px var(--accent)}
+  .nav-links{display:flex;gap:24px}
+  .nav-links a{color:var(--muted);font-size:14px;font-weight:500;transition:color .2s}
+  .nav-links a:hover{color:var(--text)}
+  @media(max-width:680px){.nav-links{display:none}}
+
+  header.hero{padding:84px 0 64px;position:relative;overflow:hidden}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--accent);border:1px solid var(--line);background:var(--panel);padding:6px 14px;border-radius:999px;margin-bottom:24px}
+  .eyebrow .pulse{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent);animation:pulse 1.8s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+  h1{font-size:clamp(34px,5.6vw,60px);line-height:1.08;font-weight:800;letter-spacing:-.03em}
+  h1 .en{display:block;font-size:clamp(15px,2.2vw,20px);font-weight:500;color:var(--muted);letter-spacing:.02em;margin-top:14px}
+  .role{font-size:clamp(18px,2.6vw,24px);font-weight:600;margin-top:22px;background:linear-gradient(90deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lede{max-width:660px;color:var(--muted);font-size:17px;margin-top:20px}
+  .stats{display:flex;flex-wrap:wrap;gap:30px;margin-top:34px}
+  .stat .n{font-size:30px;font-weight:800;background:linear-gradient(90deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .stat .l{font-size:13px;color:var(--muted-2);margin-top:2px}
+  .cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+  .btn{display:inline-flex;align-items:center;gap:9px;padding:12px 22px;border-radius:12px;font-weight:600;font-size:15px;transition:transform .15s,box-shadow .2s,border-color .2s}
+  .btn-primary{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#06121a;box-shadow:0 8px 30px var(--accent-glow)}
+  .btn-primary:hover{transform:translateY(-2px)}
+  .btn-ghost{border:1px solid var(--line);background:var(--panel);color:var(--text)}
+  .btn-ghost:hover{border-color:var(--accent);transform:translateY(-2px)}
+
+  section{padding:60px 0;border-top:1px solid var(--line)}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:32px}
+  .sec-num{font-size:13px;color:var(--accent)}
+  .sec-head h2{font-size:clamp(23px,3.4vw,32px);font-weight:800;letter-spacing:-.02em}
+
+  .about-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:30px}
+  @media(max-width:760px){.about-grid{grid-template-columns:1fr}}
+  .about p{color:var(--muted);font-size:16.5px;margin-bottom:16px}
+  .about p strong{color:var(--text);font-weight:600}
+  .creed{margin-top:8px;padding:16px 20px;border-left:3px solid var(--accent);background:var(--panel);border-radius:0 12px 12px 0;color:var(--text);font-size:16px;font-style:italic}
+  .facts{display:flex;flex-direction:column;gap:13px}
+  .fact{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+  .fact .k{font-size:12px;color:var(--muted-2);text-transform:uppercase;letter-spacing:.08em}
+  .fact .v{font-size:15.5px;font-weight:600;margin-top:5px}
+  .fact .v span{color:var(--accent)}
+
+  .skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media(max-width:820px){.skills-grid{grid-template-columns:1fr}}
+  .skill-card{background:linear-gradient(180deg,var(--panel-2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:24px;transition:transform .2s,border-color .2s}
+  .skill-card:hover{transform:translateY(-4px);border-color:rgba(56,225,196,.5)}
+  .skill-card .ic{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;background:var(--accent-glow);border:1px solid rgba(56,225,196,.35);margin-bottom:16px;font-size:20px}
+  .skill-card h3{font-size:17px;font-weight:700;margin-bottom:12px}
+  .tags{display:flex;flex-wrap:wrap;gap:8px}
+  .tag{font-size:13px;color:var(--muted);background:var(--bg-soft);border:1px solid var(--line);padding:5px 11px;border-radius:8px}
+  .tag:hover{color:var(--accent);border-color:rgba(56,225,196,.4)}
+
+  /* strengths */
+  .str-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:760px){.str-grid{grid-template-columns:1fr}}
+  .str{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;transition:border-color .2s}
+  .str:hover{border-color:rgba(91,139,255,.5)}
+  .str h3{font-size:16.5px;font-weight:700;margin-bottom:8px;display:flex;align-items:center;gap:9px}
+  .str h3 .b{color:var(--accent-2)}
+  .str p{color:var(--muted);font-size:14.5px}
+
+  .timeline{position:relative;padding-left:28px}
+  .timeline::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,var(--accent),transparent)}
+  .item{position:relative;margin-bottom:30px}
+  .item::before{content:"";position:absolute;left:-28px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--accent);box-shadow:0 0 12px var(--accent-glow)}
+  .item .top{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px}
+  .item h3{font-size:18px;font-weight:700}
+  .item .co{color:var(--muted-2);font-size:14px;font-weight:500}
+  .item .meta{font-size:13px;color:var(--accent);margin:4px 0 10px;font-weight:500}
+  .item ul{list-style:none;margin-top:6px;display:flex;flex-direction:column;gap:7px}
+  .item li{color:var(--muted);font-size:15px;padding-left:18px;position:relative}
+  .item li::before{content:"\25B9";position:absolute;left:0;color:var(--accent)}
+
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+  @media(max-width:760px){.two-col{grid-template-columns:1fr}}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
+  .panel h3{font-size:16px;font-weight:700;margin-bottom:14px;color:var(--text)}
+  .list{display:flex;flex-direction:column;gap:10px}
+  .row{display:flex;gap:12px;align-items:baseline;color:var(--muted);font-size:14.5px}
+  .row .yr{color:var(--accent);font-size:12.5px;min-width:64px;flex-shrink:0}
+  .chip-row{display:flex;flex-wrap:wrap;gap:8px}
+
+  .contact{text-align:center}
+  .contact h2{font-size:clamp(28px,5vw,44px);font-weight:800;letter-spacing:-.02em;margin-bottom:14px}
+  .contact p{color:var(--muted);max-width:540px;margin:0 auto 30px;font-size:17px}
+  .mail{display:inline-flex;align-items:center;gap:10px;font-size:clamp(18px,3vw,26px);font-weight:700;background:linear-gradient(90deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  footer{padding:40px 0 56px;border-top:1px solid var(--line);text-align:center;color:var(--muted-2);font-size:13.5px}
+  footer .mono{color:var(--muted)}
+
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.show{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand"><span class="dot"></span>정해원<span style="color:var(--muted-2);font-weight:500"> · Haewon Jung</span></div>
+    <div class="nav-links">
+      <a href="#about">소개</a>
+      <a href="#strength">강점</a>
+      <a href="#skills">기술</a>
+      <a href="#career">경력</a>
+      <a href="#more">자격·도메인</a>
+      <a href="#contact">연락</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow"><span class="pulse"></span>PM · System Architect · Platform Engineering</div>
+    <h1>
+      복잡한 시스템과 조직을<br>하나의 구조로 정렬합니다
+      <span class="en">정해원 &nbsp;/&nbsp; Haewon Jung</span>
+    </h1>
+    <div class="role">PM / System Architect</div>
+    <p class="lede">
+      23년간 제조·PLM·공공·임상·ERP 등 다양한 도메인에서 엔터프라이즈 시스템을 설계해 왔습니다.
+      단일 기능 개발을 넘어 <strong style="color:var(--text)">플랫폼 아키텍처 설계, 기술 표준 수립, 프로젝트 리딩</strong>을
+      중심으로 시스템과 사람을 연결합니다.
+    </p>
+    <div class="stats">
+      <div class="stat"><div class="n">23<span style="font-size:18px">년+</span></div><div class="l">IT 경력</div></div>
+      <div class="stat"><div class="n">15<span style="font-size:18px">+</span></div><div class="l">PM·아키텍트 프로젝트</div></div>
+      <div class="stat"><div class="n">4<span style="font-size:18px">개국</span></div><div class="l">해외 IT 운영 (8년+)</div></div>
+    </div>
+    <div class="cta">
+      <a class="btn btn-primary" href="#contact">연락하기 →</a>
+      <a class="btn btn-ghost" href="#career">경력 보기</a>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num mono">01</span><h2>소개</h2></div>
+    <div class="about-grid reveal">
+      <div class="about">
+        <p>
+          저는 <strong>플랫폼 관점에서 문제를 해결하는 PM이자 System Architect</strong>입니다.
+          20년 이상 제조·PLM, 공공, 대학 행정, 제약·임상, ERP 연계 시스템 등 폭넓은 산업군에서
+          프로젝트를 수행하며, 기능 구현을 넘어 아키텍처 설계와 기술 표준 수립, 팀 리딩을
+          커리어의 중심에 두어 왔습니다.
+        </p>
+        <p>
+          최근에는 전사 차세대 통합경영관리시스템 <strong>IBMS-2</strong>를 MSA 기반 엔터프라이즈
+          플랫폼으로 재구축하고, <strong>더존 ERP Amaranth10</strong>과의 인터페이스를 통해 시스템 간
+          데이터 정합성과 운영 안정성을 확보했습니다. 특정 언어나 기술에 갇히기보다, 데이터 흐름과
+          도메인 책임, 시스템 간 경계를 명확히 정의하는 데 집중합니다.
+        </p>
+        <p>
+          해외 NGO 환경에서 제한된 자원으로 IT 전반을 책임졌던 경험은 불확실성을 구조적으로 정리하는
+          태도를 길러 주었습니다. 기술 그 자체보다 <strong>기술이 조직과 비즈니스를 어떻게 지탱하는가</strong>에
+          집중하는 엔지니어이자 리더로 일합니다.
+        </p>
+        <div class="creed">“사람과 시스템 모두 신뢰 위에서 돌아간다.”</div>
+      </div>
+      <div class="facts">
+        <div class="fact"><div class="k">Now</div><div class="v">㈜이즈파크 <span>·</span> PM / System Architect</div></div>
+        <div class="fact"><div class="k">Focus</div><div class="v">MSA <span>·</span> Platform <span>·</span> ERP/PLM 연계</div></div>
+        <div class="fact"><div class="k">Education</div><div class="v">한국방송통신대 컴퓨터과학과</div></div>
+        <div class="fact"><div class="k">Languages</div><div class="v">한국어 <span>·</span> English <span>·</span> Русский</div></div>
+        <div class="fact"><div class="k">Based in</div><div class="v">Seoul, Korea</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="strength">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num mono">02</span><h2>업무상 강점</h2></div>
+    <div class="str-grid reveal">
+      <div class="str"><h3><span class="b">◆</span> 플랫폼 아키텍처 리딩</h3><p>대규모 엔터프라이즈 환경에서 다수의 도메인·시스템·조직을 아우르는 중앙 플랫폼 구조와 기술 방향성을 주도합니다.</p></div>
+      <div class="str"><h3><span class="b">◆</span> 통합 아키텍처 설계</h3><p>Legacy–신규, 내부–외부 시스템 간 데이터 흐름·이벤트·정합성을 아키텍트 관점에서 정의하고 운영을 안정화합니다.</p></div>
+      <div class="str"><h3><span class="b">◆</span> MSA 전환 & 운영 안정화</h3><p>모놀리식을 MSA로 전환하며 도메인 분리, 책임 경계 정의, 서비스 인터페이스 표준화를 수행합니다.</p></div>
+      <div class="str"><h3><span class="b">◆</span> 기술 리더 & 조직 조율</h3><p>개발자·기획자·협력사·C-Level 사이의 기술적 의사결정 허브로서 요구사항을 구조적으로 재해석합니다.</p></div>
+      <div class="str" style="grid-column:1/-1"><h3><span class="b">◆</span> AI 도구 기반 생산성 혁신</h3><p>Cursor AI·ChatGPT·Gemini 등을 설계 문서·인터페이스 정의·코드 리뷰·SQL 검증에 적용해 설계·개발·문서화 생산성을 2~3배 끌어올렸습니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num mono">03</span><h2>기술 스택</h2></div>
+    <div class="skills-grid">
+      <div class="skill-card reveal">
+        <div class="ic">&#9881;</div>
+        <h3>백엔드 · 아키텍처</h3>
+        <div class="tags">
+          <span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">MSA</span>
+          <span class="tag">Spring Cloud Gateway</span><span class="tag">Eureka</span><span class="tag">eGovFrame</span>
+          <span class="tag">REST API</span><span class="tag">Gradle</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="ic">&#128290;</div>
+        <h3>데이터 · 인프라</h3>
+        <div class="tags">
+          <span class="tag">PostgreSQL</span><span class="tag">Oracle</span><span class="tag">WebLogic</span>
+          <span class="tag">DB Migration</span><span class="tag">Linux (CentOS)</span><span class="tag">Jenkins / DevOps</span>
+          <span class="tag">Shell Script</span><span class="tag">Samba / NAS</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="ic">&#129518;</div>
+        <h3>업무 시스템 · 관리</h3>
+        <div class="tags">
+          <span class="tag">ERP (더존 Amaranth10)</span><span class="tag">PLM / ENOVIA</span><span class="tag">CRM</span>
+          <span class="tag">프로젝트 관리(PMO)</span><span class="tag">시스템 아키텍처</span><span class="tag">보안진단</span>
+          <span class="tag">AI 도구 활용</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="career">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num mono">04</span><h2>주요 경력</h2></div>
+    <div class="timeline reveal">
+      <div class="item">
+        <div class="top"><h3>PM / System Architect</h3><span class="co">㈜이즈파크 · 전략기획실 IT기획운영팀</span></div>
+        <div class="meta">2025.01 ~ 현재 · PLM Consulting</div>
+        <ul>
+          <li>전사 차세대 통합경영관리시스템 <b>IBMS-2 고도화 총괄 PM</b> — 영업·계약·매출·수금·인력관리 MSA 재구축</li>
+          <li>Spring Cloud Gateway + Eureka 기반 아키텍처 설계, PostgreSQL 전환 및 DB Migration 전략 수립</li>
+          <li>더존 ERP Amaranth10 연계형 전표·매출·수금 인터페이스 안정화, 국방 PLM/KDS/MIL 표준 컨설팅</li>
+        </ul>
+      </div>
+      <div class="item">
+        <div class="top"><h3>Tech팀장 / PM</h3><span class="co">㈜케이베이스 (이즈파크 자회사)</span></div>
+        <div class="meta">2024.05 ~ 2024.12 · PIKA PLM</div>
+        <ul>
+          <li>.NET 기반 PLM을 전자정부 표준프레임워크(eGovFrame)로 전환하여 표준화 달성</li>
+          <li><b>한국항공우주산업(KAI)</b> 전투기·훈련기 PLM 소스코드 보안 취약점 진단 및 조치 주관</li>
+          <li>사내 Linux(CentOS) 기반 DevOps 환경 재구축, Text-to-SQL AI 연구 기획</li>
+        </ul>
+      </div>
+      <div class="item">
+        <div class="top"><h3>부장 / PM / Application Architect</h3><span class="co">㈜아이서티</span></div>
+        <div class="meta">2023.08 ~ 2024.04 · 문서·영상 보안 솔루션</div>
+        <ul>
+          <li>서울시립대·안양대 등 대학·공공기관 보안 시스템 고도화 PM</li>
+          <li>전자정부 표준프레임워크 기반 아키텍처 재설계, 멀티 프로젝트 일정·품질 관리</li>
+        </ul>
+      </div>
+      <div class="item">
+        <div class="top"><h3>IT Manager</h3><span class="co">The Seed of Hope Foundation (Georgia / Armenia)</span></div>
+        <div class="meta">2018.04 ~ 2023.08 · 글로벌 NGO</div>
+        <ul>
+          <li>그룹웨어·교육 시스템 개발·운영 및 조직 IT 인프라 총괄</li>
+          <li>다문화 환경에서 영어·러시아어 기반 글로벌 협업 및 IT 운영 안정화</li>
+        </ul>
+      </div>
+      <div class="item">
+        <div class="top"><h3>시스템 유지보수 / 차장</h3><span class="co">㈜엠피엘에스 · LG전자 R&amp;D 지원</span></div>
+        <div class="meta">2011.01 ~ 2017.02 · 제조 PLM/PDM</div>
+        <ul>
+          <li>LG전자 MC사업부 PLM(PDM) 시스템 장기 안정 운영 — BOM·도면·설계변경(ECO/ECR) 관리</li>
+          <li>WebLogic·Oracle 운영 환경 모니터링 및 성능·장애 대응, 대내외 연계 인터페이스 유지</li>
+        </ul>
+      </div>
+      <div class="item">
+        <div class="top"><h3>그 외 · 공공 SI / 임상 / 물류</h3><span class="co">씨엔알리서치 · 아이디어빈스 · 이포넷 등</span></div>
+        <div class="meta">2002 ~ 2017 · PM / Architect / Developer</div>
+        <ul>
+          <li>임상시험 IWRS 시스템 PM, 산업단지공단 FEMIS·건축행정 세움터 등 공공 SI 다수</li>
+          <li>현대글로비스 수출입 물류 정산·EDI 연계, 대학 차세대 학사행정 SI 개발</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="more">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num mono">05</span><h2>자격 · 도메인</h2></div>
+    <div class="two-col reveal">
+      <div class="panel">
+        <h3>자격 &amp; 교육</h3>
+        <div class="list">
+          <div class="row"><span class="yr">2007</span><span>정보처리기사 (한국산업인력공단)</span></div>
+          <div class="row"><span class="yr">2025.02</span><span>Dassault Systèmes · 3DEXPERIENCE Platform Basics</span></div>
+          <div class="row"><span class="yr">2025.02</span><span>Dassault Systèmes · CATIA Brand Essentials</span></div>
+          <div class="row"><span class="yr">2025.02</span><span>Dassault Systèmes · Industry Business Consulting Lv.1</span></div>
+          <div class="row"><span class="yr">2025</span><span>MSA 설계 양성과정 · Product 매니지먼트 · Multi AI Agent 과정 (KOSA)</span></div>
+          <div class="row"><span class="yr">2017</span><span>전자정부 표준프레임워크 정기교육 (NIA)</span></div>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>도메인 경험</h3>
+        <div class="chip-row">
+          <span class="tag">제조 · PLM/PDM</span><span class="tag">ERP 연계</span><span class="tag">공공 SI</span>
+          <span class="tag">국방 PLM/KDS/MIL</span><span class="tag">대학 행정</span><span class="tag">제약 · 임상(CRO)</span>
+          <span class="tag">물류 · 해운(EDI)</span><span class="tag">금융 · 보험</span><span class="tag">보안 솔루션</span>
+          <span class="tag">NGO 글로벌 운영</span>
+        </div>
+        <h3 style="margin-top:22px">해외 IT 운영</h3>
+        <div class="list">
+          <div class="row"><span class="yr">8년+</span><span>우즈베키스탄 · 카자흐스탄 · 조지아 · 아르메니아</span></div>
+          <div class="row"><span class="yr"></span><span>제한된 환경에서의 자립적 IT 인프라 구축 및 다문화 협업</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap reveal">
+    <span class="sec-num mono">06 — Contact</span>
+    <h2>함께 일해요</h2>
+    <p>플랫폼 아키텍처, MSA 전환, ERP/PLM 연계, IT 프로젝트 리딩에 관한 이야기라면 언제든 환영합니다.</p>
+    <a class="mail" href="mailto:haewonjung@gmail.com">haewonjung@gmail.com</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 정해원 · Haewon Jung — PM / System Architect</div>
+    <div class="mono" style="margin-top:6px">Built with HTML · Deployed on GitHub Pages</div>
+  </div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('show'); io.unobserve(e.target); } });
+  },{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
